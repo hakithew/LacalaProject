@@ -1,0 +1,73 @@
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  max-width: 500px;
+  margin: 2rem auto;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.day {
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #000;
+}
+
+.header {
+  font-weight: bold;
+  background-color: #f1f1f1;
+  cursor: default;
+}
+
+.booked {
+  background-color: #dc3545 !important;
+  color: white;
+  cursor: default;
+}
+
+.today {
+  border: 2px solid #007bff;
+}
+
+#info-box {
+  margin-top: 20px;
+  color: #000;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.book-now-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.message {
+  color: #dc3545;
+  font-weight: bold;
+}
+.day.booked {
+  background-color: #e74c3c !important;
+  color: white !important;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+
+
+.calendar-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #000;
+}
+

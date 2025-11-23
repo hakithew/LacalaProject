@@ -1,0 +1,182 @@
+<!-- Unisan.html (landing page + auth modal) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beach Resort</title>
+  <link rel="stylesheet" href="Unisan.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.jpg" alt="LA CALA Logo">
+      </div>
+      <nav>
+        <a href="#about" id="nav-about">About</a>
+        <a href="#accommodations" id="nav-accommodations">Accommodations</a>
+        <a href="#dining" id="nav-dining">Dining</a>
+        <a href="#contact" id="nav-contact">Contact</a>
+      </nav>
+      <div class="auth-buttons">
+        <button type="button" onclick="openModal('login')">Login</button>
+        <button type="button" onclick="openModal('register')">Register</button>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <h1>Your Tropical Escape Awaits</h1>
+      <p>Experience the serene beauty and luxury of La Cala Beach Resort.</p>
+      <a href="#accommodations" class="hero-button">Book Your Stay</a>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <!-- Login -->
+        <form id="login-form" class="form-content" novalidate style="display:none;">
+          <h2>Login</h2>
+          <input type="email" id="login-email" name="email" placeholder="Email" autocomplete="email" required />
+          <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password" required />
+          <button type="submit">Login</button>
+          <div id="login-error" style="color:red;margin-top:8px;font-size:0.9rem;"></div>
+        </form>
+
+        <!-- Register -->
+        <form id="register-form" class="form-content" onsubmit="registerUser(event)" novalidate>
+          <h2>Register</h2>
+          <input type="text" name="full_name" id="register-fullname" placeholder="Full Name" required />
+          <input type="email" name="email" id="register-email" placeholder="Email" required />
+          <input type="password" name="password" id="register-password" placeholder="Password" required />
+          <input type="text" id="verification-code" name="code" placeholder="Enter verification code" />
+
+          <div id="verification-message" style="margin-top: 10px; font-weight: bold;"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <button type="button" onclick="sendCode()">Send Code</button>
+            <button type="button" id="verify-button" onclick="verifyCode()" disabled>Verify Code</button>
+          </div>
+
+          <button type="submit" id="register-button" disabled style="margin-top:10px;">Register</button>
+          <div id="register-error" style="color:red;margin-top:8px;font-size:0.9rem;"></div>
+        </form>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="360view" class="content-section">
+      <h2>360° View</h2>
+      <div class="container">
+        <iframe width="1000px" height="500px" frameborder="0"
+                src="https://momento360.com/e/u/9c0177c535904485bbfc5e6dd312e8b0?utm_campaign=embed&utm_source=other&heading=731.33&pitch=3.34&field-of-view=100&size=medium&display-plan=true">
+        </iframe>
+      </div>
+    </section>
+
+    <section id="about" class="content-section">
+      <div class="container">
+        <h2>About Us</h2>
+        <p>Welcome to <em>LA CALA</em>, where the turquoise waters meet pristine sands, offering an unparalleled escape from the everyday. Nestled in a secluded cove, our resort is a sanctuary of peace and natural beauty.</p>
+        <p>From the moment you arrive, you'll be enveloped in the warmth of our hospitality and the breathtaking views that surround you. We pride ourselves on providing a truly unforgettable experience, combining luxurious comfort with authentic local charm.</p>
+        <p>Whether you're seeking a romantic getaway, a fun-filled family vacation, or a serene retreat, LA CALA offers a diverse range of activities and amenities designed to cater to your every desire. Indulge in exquisite dining, rejuvenate at our spa, or simply relax by the infinity pool overlooking the ocean.</p>
+      </div>
+    </section>
+
+    <section id="accommodations" class="content-section">
+      <div class="container">
+        <h2>Accommodations</h2>
+        <p>Discover your perfect haven at LA CALA. Our accommodations are designed with your comfort and relaxation in mind, offering stunning views, elegant interiors, and modern amenities.</p>
+        <div class="room-gallery">
+          <div class="room-card">
+            <img src="Villa amore.jpg" alt="Villa Amore">
+            <h3>Villa Amore</h3>
+            <p>Spacious and elegantly appointed, our Deluxe Rooms offer breathtaking ocean or garden views. Perfect for couples seeking a romantic retreat.</p>
+            <ul>
+              <li>King-size bed</li>
+              <li>Private balcony</li>
+              <li>En-suite bathroom with luxury amenities</li>
+              <li>High-speed Wi-Fi</li>
+            </ul>
+            <button class="book-now-button" type="button">Book Now</button>
+          </div>
+          <div class="room-card">
+            <img src="Villa serenity.jpg" alt="Villa Serenity">
+            <h3>Villa Serenity</h3>
+            <p>Indulge in the ultimate luxury with our expansive Ocean View Suites, featuring separate living areas and panoramic views of the sea.</p>
+            <ul>
+              <li>Super King-size bed</li>
+              <li>Separate living room</li>
+              <li>Large private terrace</li>
+              <li>Complimentary minibar</li>
+            </ul>
+            <button class="book-now-button" type="button">Book Now</button>
+          </div>
+          <div class="room-card">
+            <img src="Hiraya.jpg" alt="Hiraya Villa">
+            <h3>Hiraya</h3>
+            <p>Ideal for families or groups, our spacious Family Villas offer multiple bedrooms and a private pool, ensuring a comfortable and memorable stay.</p>
+            <ul>
+              <li>Multiple bedrooms</li>
+              <li>Private pool and garden</li>
+              <li>Fully equipped kitchen</li>
+              <li>Dedicated concierge service</li>
+            </ul>
+            <button class="book-now-button" type="button">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dining" class="content-section">
+      <div class="container">
+        <h2>Dining</h2>
+        <p>Savor a culinary journey at LA CALA. Our exquisite restaurants offer a diverse range of flavors, from local delicacies to international cuisine, all prepared with the freshest ingredients.</p>
+        <p>Enjoy romantic beachfront dinners, casual poolside lunches, or vibrant themed nights. Our chefs are dedicated to creating memorable dining experiences that tantalize your taste buds.</p>
+        <div class="dining-options">
+          <div class="dining-card">
+            <img src="https://images.unsplash.com/photo-1551632832-680073530058?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Beachfront Restaurant">
+            <h3>The Horizon Grill</h3>
+            <p>Experience fine dining with stunning ocean views. Specializing in fresh seafood and grilled delights.</p>
+          </div>
+          <div class="dining-card">
+            <img src="https://images.unsplash.com/photo-1544146033-b5413f48a1d7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Casual Cafe">
+            <h3>Sands Cafe</h3>
+            <p>A relaxed atmosphere offering light bites, refreshing drinks, and delicious coffee throughout the day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="content-section contact-section">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <p>Have questions or ready to book your dream vacation? We're here to help!</p>
+        <div class="contact-info">
+          <p><strong>Phone:</strong> 0952 489 4626</p>
+          <p><strong>Email:</strong> lacalaunisan@gmail.com</p>
+          <p><strong>Address:</strong> Salingkapo, Unisan, Quezon, Unisan, Philippines</p>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea placeholder="Your Message" rows="5"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 LA CALA Beach Resort. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

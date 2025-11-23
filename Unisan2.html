@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Cala Beach Resort - Dashboard</title>
+  <link rel="stylesheet" href="Unisan2.css">
+  <link rel="stylesheet" href="calendar.css">
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo" id="logo-home">LA CALA</a>
+    <nav>
+      <ul>
+        <li><a href="#bookings" id="link-bookings">My Bookings</a></li>
+        <li><a href="#accommodations" id="link-accommodations">Accommodations</a></li>
+
+        <!-- VENUE CUSTOMIZATION: new top-right text button -->
+        <li><a href="#venue" id="link-venue">Venue Customization</a></li>
+
+        <li><a href="Unisan.html" id="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO (MAIN PAGE) -->
+  <section class="hero" id="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to Your Beach Escape, <span id="user-name">Guest</span>!</h1>
+      <p>Enjoy exclusive access to your bookings, services, and more.</p>
+      <!-- opens the CALENDAR -->
+      <a href="#calendar" class="btn" id="open-bookings">Book Now!</a>
+    </div>
+  </section>
+
+  <!-- MY BOOKINGS (centered list) -->
+  <section id="my-bookings-section" class="content-section" style="display:none;">
+    <div class="container" style="max-width:820px;margin:0 auto;">
+      <h2 style="margin:0 0 8px;text-align:center;">My Bookings</h2>
+      <p style="color:#667085;margin:0 0 16px;text-align:center;">See your confirmed and pending reservations.</p>
+
+      <div id="my-bookings-list" style="display:grid;gap:14px;max-width:720px;margin:0 auto;"></div>
+
+      <div style="margin-top:18px;text-align:center;">
+        <button id="btn-book-new" class="btn">Book a new stay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR (date picker) -->
+  <section id="calendar-section" class="booking-section content-section" style="display:none;">
+    <div class="container">
+      <div class="calendar-header">
+        <button id="prev-month">&lt;</button>
+        <h2 id="calendar-title"></h2>
+        <button id="next-month">&gt;</button>
+      </div>
+      <div id="calendar" class="c"></div>
+      <div id="info-box">You selected: <strong>None</strong></div>
+    </div>
+  </section>
+
+  <!-- ACCOMMODATIONS -->
+  <section id="accommodations-section" class="content-section" style="display:none;">
+    <div class="acc-container">
+      <h2 class="acc-title">Accommodations</h2>
+      <p class="acc-sub">
+        Discover your perfect haven at LA CALA. Our accommodations are designed with your comfort
+        in mind—offering stunning views, elegant interiors, and modern amenities.
+      </p>
+
+      <div class="acc-grid">
+        <!-- Villa Amore -->
+        <article class="acc-card">
+          <img class="acc-img" src="Villa amore.jpg" alt="Villa Amore">
+          <div class="acc-body">
+            <h3 class="acc-card-title">Villa Amore</h3>
+            <p class="acc-text">
+              Spacious and elegantly appointed, our Deluxe Rooms offer breathtaking ocean or garden views. Perfect for couples seeking a romantic retreat.
+            </p>
+            <ul class="acc-list">
+              <li>King-size bed</li>
+              <li>Private balcony</li>
+              <li>En-suite bathroom with luxury amenities</li>
+              <li>High-speed Wi-Fi</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Villa Serenity -->
+        <article class="acc-card">
+          <img class="acc-img" src="Villa serenity.jpg" alt="Villa Serenity">
+          <div class="acc-body">
+            <h3 class="acc-card-title">Villa Serenity</h3>
+            <p class="acc-text">
+             Indulge in the ultimate luxury with our expansive Ocean View Suites, featuring separate living areas and panoramic views of the sea.
+            </p>
+            <ul class="acc-list">
+              <li>Super King-size bed</li>
+              <li>Separate living room</li>
+              <li>Large private terrace</li>
+              <li>Complimentary minibar</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Hiraya -->
+        <article class="acc-card">
+          <img class="acc-img" src="Hiraya.jpg" alt="Hiraya Villa">
+          <div class="acc-body">
+            <h3 class="acc-card-title">Hiraya</h3>
+            <p class="acc-text">
+              Ideal for families or groups, our spacious Family Villas offer multiple bedrooms and a private pool, ensuring a comfortable and memorable stay.
+            </p>
+            <ul class="acc-list">
+              <li>Multiple bedrooms</li>
+              <li>Private pool and garden</li>
+              <li>Fully equipped kitchen</li>
+              <li>Dedicated concierge service</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE CUSTOMIZATION TOOL -->
+  <section id="venue-customization-section" class="content-section" style="display:none;">
+    <div class="planner-wrapper">
+      <!-- Venue area -->
+      <div class="venue-area">
+        <div id="venueCanvas"></div>
+        <div class="venue-label" id="venueLabel">Venue: Hall 1</div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <h2>Customize Your Venue</h2>
+          <p>Select a venue photo, then click a decoration and drag it where you want.</p>
+        </div>
+
+        <div class="controls-group">
+          <label for="venueSelect">Select venue</label>
+          <select id="venueSelect">
+            <option value="hall1">Hall 1</option>
+            <option value="garden">Garden</option>
+            <option value="beach">Beachfront</option>
+          </select>
+        </div>
+
+        <div class="controls-group">
+          <label>Decorations (click to add)</label>
+          <div class="palette">
+            <!-- TABLES -->
+            <button class="palette-item" data-type="table-round">
+              <div class="palette-item-icon"></div>
+              <span>Round Table</span>
+            </button>
+            <button class="palette-item" data-type="table-long">
+              <div class="palette-item-icon"></div>
+              <span>Long Table</span>
+            </button>
+
+            <!-- CHAIRS -->
+            <button class="palette-item" data-type="chair-white">
+              <div class="palette-item-icon"></div>
+              <span>White Chair</span>
+            </button>
+
+            <!-- BALLOONS -->
+            <button class="palette-item" data-type="balloons-bunch">
+              <div class="palette-item-icon"></div>
+              <span>Balloon Bunch</span>
+            </button>
+            <button class="palette-item" data-type="balloons-arch">
+              <div class="palette-item-icon"></div>
+              <span>Balloon Arch</span>
+            </button>
+
+            <!-- FLOWERS -->
+            <button class="palette-item" data-type="flowers-arch">
+              <div class="palette-item-icon"></div>
+              <span>Wedding Arch</span>
+            </button>
+            <button class="palette-item" data-type="flowers-stand">
+              <div class="palette-item-icon"></div>
+              <span>Flower Stand</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-outline" id="clearBtn">
+          ✨ Clear decorations
+        </button>
+
+        <!-- NEW: send to email button + small status text -->
+        <button class="btn" id="sendEmailBtn" style="margin-top:8px;">
+          📧 Send to email
+        </button>
+        <div id="sendStatus" class="send-status"></div>
+
+        <div class="hint">
+          <span class="hint-key">Click</span> add decoration
+          <span class="hint-key">Drag</span> move
+          <span class="hint-key">Double-click</span> delete item
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- /VENUE CUSTOMIZATION TOOL -->
+
+  <script src="calendar.js"></script>
+
+  <script>
+    // ---------- Logout confirm ----------
+    (function(){
+      const logout = document.getElementById("logout-link");
+      if (logout) {
+        logout.addEventListener("click", function (e) {
+          const confirmLogout = confirm("Are you sure you want to log out?");
+          if (!confirmLogout) e.preventDefault();
+        });
+      }
+    })();
+  </script>
+
+  <!-- Fetch + render user's bookings -->
+  <script>
+    const myBookingsListEl = document.getElementById('my-bookings-list');
+
+    // ---- helpers for formatting ----
+    const fmtDate = (iso) => {
+      const d = new Date(iso);
+      return d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+    };
+    function fmtPercentOrPeso(v){
+      if (v === null || v === undefined || v === '') return '—';
+      const num = Number(v);
+      if (!isFinite(num)) return String(v);
+      return num <= 1 ? `${Math.round(num*100)}%` : `₱${num.toLocaleString()}`;
+    }
+
+    // ---------- My Bookings renderer ----------
+    function renderMyBookings(data) {
+      if (!myBookingsListEl) return;
+
+      const arr = (data && Array.isArray(data.bookings)) ? data.bookings : [];
+
+      if (!arr.length) {
+        myBookingsListEl.innerHTML = `
+          <div style="padding:16px;border:1px solid #e6e8ee;border-radius:12px;background:#fafbff;text-align:center;">
+            <strong style="color:#111;">You haven't booked your vacation yet.</strong>
+            <div style="color:#111;margin-top:6px">Click “Book a new stay” to pick your dates.</div>
+          </div>`;
+        return;
+      }
+
+      myBookingsListEl.innerHTML = arr.map((b, idx) => {
+        const nights = Number.isFinite(b.nights) ? b.nights
+          : Math.max(0, Math.round((new Date(b.check_out) - new Date(b.check_in)) / 86400000));
+
+        const pkg   = b.room_type || b.package || b.package_name || '—';
+        const stat  = b.status ?? '—';
+        const paySt = (b.payment_status ?? '—').toString().replace(/_/g, ' ');
+        const guests = (b.guests ?? '—');
+        const down   = fmtPercentOrPeso(b.down_payment);
+        const paid   = fmtPercentOrPeso(b.amount_paid);
+        const method = (b.payment_method ?? '—');
+
+        const rowId = `mb-row-${b.id || idx}`;
+
+        return `
+          <article style="border:1px solid #eef0f4;border-radius:14px;background:#fff;overflow:hidden;">
+            <button class="mb-row-toggle"
+              data-target="${rowId}"
+              aria-expanded="${idx===0?'true':'false'}"
+              style="all:unset;display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;cursor:pointer;box-sizing:border-box;">
+              <span style="font-weight:700;color:#0b1f3a;font-size:15px;display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;">
+                <span aria-hidden="true" style="display:inline-block;transform:rotate(${idx===0?'90':'0'}deg);transition:transform .2s;">▶</span>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  ${fmtDate(b.check_in)} → ${fmtDate(b.check_out)} <span style="color:#667085;font-weight:500;">(${nights} night${nights===1?'':'s'})</span>
+                </span>
+              </span>
+              <span style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;flex:0 1 60%;max-width:60%;box-sizing:border-box;">
+                <span style="color:#667085;">Status: <strong>${stat}</strong></span>
+                <span style="color:#667085;">Payment: <strong>${paySt}</strong></span>
+              </span>
+            </button>
+            <div id="${rowId}" ${idx===0?'':'hidden'}
+                 style="padding:12px 16px 16px 42px;border-top:1px solid #f2f4f7;box-sizing:border-box;">
+              <div style="font-weight:700;margin-bottom:6px;text-align:center;color:#1b2b44">${pkg}</div>
+              <div style="display:grid;row-gap:6px;color:#1b2b44;">
+                <div><strong>Guests:</strong> ${guests}</div>
+                <div><strong>Down-payment chosen:</strong> ${down}</div>
+                <div><strong>Payment method:</strong> ${method}</div>
+                <div><strong>Amount paid:</strong> ${paid}</div>
+              </div>
+              <div style="margin-top:12px;background:#f6faff;border:1px solid #e6f0ff;border-radius:12px;padding:12px;">
+                <div style="font-weight:700;color:#1b2b44">${pkg}</div>
+                <div style="color:#667085;margin-top:4px;">Check-in 2:00 PM • Check-out 11:00 AM (2D1N)</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      myBookingsListEl.querySelectorAll('.mb-row-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-target');
+          const panel = document.getElementById(id);
+          const arrow = btn.querySelector('span[aria-hidden="true"]');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) panel.hidden = expanded;
+          if (arrow) arrow.style.transform = `rotate(${expanded ? 0 : 90}deg)`;
+        });
+      });
+    }
+
+    async function loadMyBookings() {
+      if (!myBookingsListEl) return;
+      myBookingsListEl.innerHTML = `
+        <div style="padding:16px;border:1px solid #e6e8ee;border-radius:12px;background:#fafbff;text-align:center;">
+          Loading your bookings…
+        </div>
+      `;
+      try {
+        const heroName = (document.getElementById('user-name')?.textContent || '').trim();
+        const candidates = [
+          sessionStorage.getItem('username') || '',
+          sessionStorage.getItem('email') || '',
+          sessionStorage.getItem('user_email') || '',
+          (heroName && heroName.toLowerCase() !== 'guest') ? heroName : ''
+        ].filter(Boolean);
+        candidates.push('');
+
+        async function fetchFor(key) {
+          const url = key ? 'PHP/get_my_bookings.php?email=' + encodeURIComponent(key)
+                          : 'PHP/get_my_bookings.php';
+          const res = await fetch(url, { credentials: 'include' });
+          if (!res.ok) return { bookings: [] };
+          try { return await res.json(); } catch { return { bookings: [] }; }
+        }
+
+        let data = { bookings: [] };
+        for (const key of candidates) {
+          data = await fetchFor(key);
+          if (Array.isArray(data.bookings) && data.bookings.length) break;
+        }
+
+        renderMyBookings(data);
+      } catch (e) {
+        myBookingsListEl.innerHTML = `
+          <div style="padding:16px;border:1px solid #ffe1e1;border-radius:12px;background:#fff7f7;text-align:center;">
+            Sorry—couldn’t load your bookings. Please try again.
+          </div>`;
+      }
+    }
+  </script>
+
+  <!-- AI Chat Bubble (kept) -->
+  <div id="ai-bubble" aria-live="polite">
+    <button id="ai-bubble-btn" aria-label="Open AI chat" title="Chat with us">💬</button>
+
+    <div id="ai-panel" role="dialog" aria-label="AI chat" aria-modal="false" hidden>
+      <header>
+        <strong>Ask our AI</strong>
+        <button id="ai-close" aria-label="Close chat">✕</button>
+      </header>
+
+      <div id="ai-messages" aria-live="polite"></div>
+
+      <div id="ai-quick">
+        <button class="ai-q" data-answer="Check-in is from 2:00 PM, and check-out is until 12:00 PM. Early or late arrangements can be made upon request.">What are the check-in and check-out times?</button>
+        <button class="ai-q" data-answer="Yes! We offer stunning beachfront rooms with private balconies overlooking the ocean. You can find them under 'Accommodations'.">Do you have beachfront rooms?</button>
+        <button class="ai-q" data-answer="Our resort features the La Mar Restaurant for fine dining, the Beachside Grill for casual meals, and room service available 24/7.">What dining options are available?</button>
+        <button class="ai-q" data-answer="To cancel your booking, click 'My Bookings' on the dashboard, select your reservation, and choose 'Cancel'. Cancellation policies may vary.">How can I cancel my booking?</button>
+      </div>
+
+      <form id="ai-form">
+        <input id="ai-input" name="message" type="text" autocomplete="off" placeholder="Type your question…" required />
+        <button id="ai-send" type="submit" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    /* AI bubble styles */
+    #ai-bubble { position: fixed; right: 20px; bottom: 20px; z-index: 2147483647; font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    #ai-bubble-btn { width: 56px; height: 56px; border-radius: 999px; border: none; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,.15); background: #ffffff; }
+    #ai-panel { position: fixed; right: 20px; bottom: 84px; width: 340px; max-height: 70vh; display: flex; flex-direction: column; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.16); overflow: hidden; border: 1px solid #ececec; color: #1b2b44; }
+    #ai-panel[hidden] { display: none; }
+    #ai-panel header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #f0f0f0; background: #fafafa; }
+    #ai-close { background: transparent; border: none; cursor: pointer; font-size: 16px; color: #1b2b44; }
+    #ai-messages { padding: 12px; overflow: auto; display: grid; gap: 10px; }
+    .ai-msg { padding: 10px 12px; border-radius: 12px; line-height: 1.35; font-size: 14px; white-space: pre-wrap; word-wrap: break-word; color: #1b2b44; }
+    .ai-user { background: #e9f3ff; justify-self: end; border-bottom-right-radius: 4px; }
+    .ai-bot { background: #f6f6f7; justify-self: start; border-bottom-left-radius: 4px; }
+    #ai-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid #eee; background: #fafafa; }
+    .ai-q { flex: 1 1 48%; background: #edf3ff; border: 1px solid #c5dafc; border-radius: 8px; font-size: 13px; padding: 6px; cursor: pointer; color: #1b2b44; transition: background .2s ease; }
+    .ai-q:hover { background: #dbe9ff; }
+    #ai-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #f0f0f0; }
+    #ai-input { flex: 1; border-radius: 999px; padding: 10px 14px; border: 1px solid #dedede; color: #1b2b44; }
+    #ai-send { border: none; border-radius: 999px; padding: 0 14px; cursor: pointer; background: #1b2b44; color: #fff; }
+
+    /* Accommodations */
+    .acc-container{max-width:1100px;margin:0 auto;padding:40px 20px;}
+    .acc-title{font-size:40px;line-height:1.1;margin:0 0 8px;font-family: 'Playfair Display', Georgia, serif;color:#667085;}
+    .acc-sub{color:#667085;margin:0 0 28px;}
+    .acc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;}
+    .acc-card{grid-column:span 12;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;}
+    .acc-img{width:100%;height:230px;object-fit:cover;display:block;}
+    .acc-body{padding:18px 20px;}
+    .acc-card-title{margin:6px 0 10px;font-size:26px;font-family:'Playfair Display', Georgia, serif;}
+    .acc-text{color:#667085;margin:0 0 12px;}
+    .acc-list{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;color:#667085;}
+    .acc-list li::before{content:'✔';margin-right:8px;}
+    @media (min-width:720px){ .acc-card{grid-column:span 6;} }
+    @media (min-width:1024px){ .acc-card{grid-column:span 4;} }
+
+    /* VENUE CUSTOMIZATION styles */
+    .planner-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1100px;
+      margin: 32px auto;
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .venue-area {
+      position: relative;
+      min-height: 340px;
+      background: #000;
+      overflow: hidden;
+    }
+    #venueCanvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      cursor: grab;
+    }
+    #venueCanvas.dragging { cursor: grabbing; }
+    .venue-label {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .sidebar {
+      padding: 16px 18px;
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      border-left: 1px solid #111827;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #e5e7eb;
+    }
+    .sidebar h2 { font-size: 18px; margin-bottom: 2px; }
+    .sidebar p { font-size: 12px; color: #9ca3af; }
+    .controls-group { margin-top: 8px; }
+    .controls-group label {
+      font-size: 12px;
+      margin-bottom: 6px;
+      display: block;
+      color: #e5e7eb;
+    }
+    .controls-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+    }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .palette-item {
+      border-radius: 12px;
+      border: 1px solid #374151;
+      background: #020617;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+    .palette-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
+      border-color: #4b5563;
+    }
+    .palette-item-icon {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    /* one icon style for groups of types */
+    .palette-item[data-type^="table"] .palette-item-icon::before { content: "🍽️"; }
+    .palette-item[data-type^="chair"] .palette-item-icon::before { content: "🪑"; }
+    .palette-item[data-type^="balloons"] .palette-item-icon::before { content: "🎈"; }
+    .palette-item[data-type^="flowers"] .palette-item-icon::before { content: "💐"; }
+
+    .decoration {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      touch-action: none;
+      user-select: none;
+      pointer-events: auto;
+    }
+
+    /* Different variations mapped to your actual files (you can swap any path) */
+    .decoration-table-round { background-image: url("birthday.jpeg"); }
+    .decoration-table-long  { background-image: url("birthday.jpeg"); }
+
+    .decoration-chair-white { background-image: url("monoblock.jpg"); }
+
+    .decoration-balloons-bunch { background-image: url("balloon.png"); }
+    .decoration-balloons-arch  { background-image: url("balloon.png"); }
+
+    .decoration-flowers-arch  { background-image: url("wedding3.png"); }
+    .decoration-flowers-stand { background-image: url("wedding3.png"); }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .hint-key {
+      border-radius: 4px;
+      border: 1px solid #4b5563;
+      padding: 0 4px;
+      font-size: 10px;
+      background: #020617;
+    }
+
+    .send-status {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .planner-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        margin: 16px auto;
+      }
+      .venue-area { min-height: 260px; }
+      .sidebar { border-left: none; border-top: 1px solid #111827; }
+    }
+  </style>
+
+  <!-- html2canvas for screenshot capture -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <!-- VENUE CUSTOMIZATION JS -->
+  <script>
+    // Venue background images
+    const venueImages = {
+      hall1:  { label: "Hall 1",     url: "background.jpg" },
+      garden: { label: "Hiraya",     url: "Hiraya.jpg" },
+      beach:  { label: "Beachfront", url: "lacalabg.jpg" }
+    };
+
+    // size per variation
+    const decorationConfig = {
+      "table-round":      { width: 110, height: 110 },
+      "table-long":       { width: 140, height: 90 },
+      "chair-white":      { width: 70,  height: 100 },
+      "balloons-bunch":   { width: 90,  height: 130 },
+      "balloons-arch":    { width: 150, height: 150 },
+      "flowers-arch":     { width: 160, height: 130 },
+      "flowers-stand":    { width: 90,  height: 120 }
+    };
+
+    const venueCanvas  = document.getElementById("venueCanvas");
+    const venueSelect  = document.getElementById("venueSelect");
+    const venueLabel   = document.getElementById("venueLabel");
+    const clearBtn     = document.getElementById("clearBtn");
+    const paletteItems = document.querySelectorAll(".palette-item");
+    const sendEmailBtn = document.getElementById("sendEmailBtn");
+    const sendStatus   = document.getElementById("sendStatus");
+
+    function updateVenueBackground() {
+      const key = venueSelect.value;
+      const venue = venueImages[key];
+      if (venue) {
+        venueCanvas.style.backgroundImage = `url("${venue.url}")`;
+        venueLabel.textContent = `Venue: ${venue.label}`;
+      }
+    }
+    updateVenueBackground();
+    venueSelect.addEventListener("change", updateVenueBackground);
+
+    let zIndexCounter = 10;
+
+    function addDecoration(type) {
+      const decor = document.createElement("div");
+      decor.classList.add("decoration", `decoration-${type}`);
+      decor.dataset.type = type;
+
+      const cfg = decorationConfig[type];
+      if (cfg) {
+        decor.style.width = cfg.width + "px";
+        decor.style.height = cfg.height + "px";
+      }
+
+      const rect = venueCanvas.getBoundingClientRect();
+      const w = cfg ? cfg.width : 80;
+      const h = cfg ? cfg.height : 80;
+      const x = rect.width / 2 - w / 2;
+      const y = rect.height / 2 - h / 2;
+
+      decor.style.left = x + "px";
+      decor.style.top  = y + "px";
+      decor.style.zIndex = (++zIndexCounter).toString();
+
+      decor.addEventListener("dblclick", () => decor.remove());
+      venueCanvas.appendChild(decor);
+    }
+
+    paletteItems.forEach(item => {
+      item.addEventListener("click", () => addDecoration(item.dataset.type));
+    });
+
+    clearBtn.addEventListener("click", () => {
+      venueCanvas.querySelectorAll(".decoration").forEach(d => d.remove());
+    });
+
+    // Drag & drop
+    let activeDecoration = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    venueCanvas.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest(".decoration");
+      if (!target) return;
+
+      activeDecoration = target;
+      const decorRect = activeDecoration.getBoundingClientRect();
+      const canvasRect = venueCanvas.getBoundingClientRect();
+
+      dragOffsetX = e.clientX - decorRect.left;
+      dragOffsetY = e.clientY - decorRect.top;
+
+      activeDecoration.style.zIndex = (++zIndexCounter).toString();
+      venueCanvas.classList.add("dragging");
+      activeDecoration.setPointerCapture(e.pointerId);
+    });
+
+    venueCanvas.addEventListener("pointermove", (e) => {
+      if (!activeDecoration) return;
+
+      const canvasRect = venueCanvas.getBoundingClientRect();
+      let newLeft = e.clientX - canvasRect.left - dragOffsetX;
+      let newTop  = e.clientY - canvasRect.top  - dragOffsetY;
+
+      const decorRect = activeDecoration.getBoundingClientRect();
+      const width = decorRect.width;
+      const height = decorRect.height;
+      const maxLeft = canvasRect.width  - width;
+      const maxTop  = canvasRect.height - height;
+
+      newLeft = Math.max(0, Math.min(maxLeft, newLeft));
+      newTop  = Math.max(0, Math.min(maxTop, newTop));
+
+      activeDecoration.style.left = newLeft + "px";
+      activeDecoration.style.top  = newTop + "px";
+    });
+
+    venueCanvas.addEventListener("pointerup", (e) => {
+      if (activeDecoration) {
+        try { activeDecoration.releasePointerCapture(e.pointerId); } catch {}
+      }
+      activeDecoration = null;
+      venueCanvas.classList.remove("dragging");
+    });
+
+    venueCanvas.addEventListener("pointercancel", () => {
+      activeDecoration = null;
+      venueCanvas.classList.remove("dragging");
+    });
+
+    venueCanvas.addEventListener("touchmove", (e) => {
+      if (activeDecoration) e.preventDefault();
+    }, { passive: false });
+
+    // -------- SEND TO EMAIL (capture + POST to PHP) ----------
+    if (sendEmailBtn) {
+      sendEmailBtn.addEventListener("click", async () => {
+        if (!venueCanvas) return;
+        sendStatus.textContent = "Preparing image…";
+
+        try {
+          const canvas = await html2canvas(venueCanvas, {
+            useCORS: true,
+            backgroundColor: null
+          });
+
+          const dataURL = canvas.toDataURL("image/png");
+
+          const res = await fetch("PHP/send_venue_email.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: dataURL })
+          });
+
+          const out = await res.json();
+          if (out.success) {
+            sendStatus.textContent = "✅ Sent to email!";
+          } else {
+            sendStatus.textContent = "⚠️ Could not send (server error).";
+          }
+        } catch (err) {
+          console.error(err);
+          sendStatus.textContent = "⚠️ Something went wrong while sending.";
+        }
+      });
+    }
+  </script>
+
+  <!-- robust router (includes Venue section) -->
+  <script>
+  (function () {
+    const hero               = document.getElementById('hero-section');
+    const sectionBookings    = document.getElementById('my-bookings-section');
+    const sectionCalendar    = document.getElementById('calendar-section');
+    const sectionAccomms     = document.getElementById('accommodations-section');
+    const sectionVenue       = document.getElementById('venue-customization-section');
+    const aiBubble           = document.getElementById('ai-bubble');
+
+    function showOnly(id) {
+      [sectionBookings, sectionCalendar, sectionAccomms, sectionVenue].forEach(s => { if (s) s.style.display = 'none'; });
+
+      if (id === 'bookings') {
+        if (sectionBookings) sectionBookings.style.display = 'block';
+        if (hero) hero.style.display = 'none';
+        if (typeof loadMyBookings === 'function') loadMyBookings();
+        if (aiBubble) aiBubble.hidden = true;
+        location.hash = '#bookings';
+      } else if (id === 'calendar') {
+        if (sectionCalendar) sectionCalendar.style.display = 'block';
+        if (hero) hero.style.display = 'none';
+        if (aiBubble) aiBubble.hidden = false;
+        location.hash = '#calendar';
+      } else if (id === 'accommodations') {
+        if (sectionAccomms) sectionAccomms.style.display = 'block';
+        if (hero) hero.style.display = 'none';
+        if (aiBubble) aiBubble.hidden = false;
+        location.hash = '#accommodations';
+      } else if (id === 'venue') {         // VENUE CUSTOMIZATION
+        if (sectionVenue) sectionVenue.style.display = 'block';
+        if (hero) hero.style.display = 'none';
+        if (aiBubble) aiBubble.hidden = false;
+        location.hash = '#venue';
+      } else {
+        if (hero) hero.style.display = 'block'; // HOME
+        if (aiBubble) aiBubble.hidden = false;
+        location.hash = '#';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.showOnly = showOnly;
+
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a,button');
+      if (!a) return;
+
+      if (a.id === 'logo-home')           { e.preventDefault(); showOnly('home'); return; }
+      if (a.id === 'link-bookings')       { e.preventDefault(); showOnly('bookings'); return; }
+      if (a.id === 'link-accommodations') { e.preventDefault(); showOnly('accommodations'); return; }
+      if (a.id === 'link-venue')          { e.preventDefault(); showOnly('venue'); return; }   // VENUE link
+      if (a.id === 'open-bookings')       { e.preventDefault(); showOnly('calendar'); return; }
+      if (a.id === 'btn-book-new')        { e.preventDefault(); showOnly('calendar'); return; }
+    });
+
+    function routeFromHash() {
+      const h = (location.hash || '').slice(1);
+      if      (h === 'bookings')       showOnly('bookings');
+      else if (h === 'calendar')       showOnly('calendar');
+      else if (h === 'accommodations') showOnly('accommodations');
+      else if (h === 'venue')          showOnly('venue');   // handle direct #venue
+      else                             showOnly('home');
+    }
+
+    window.addEventListener('hashchange', routeFromHash);
+    routeFromHash();
+
+    if ((location.hash || '') === '#bookings' && typeof loadMyBookings === 'function') {
+      try { loadMyBookings(); } catch {}
+    }
+  })();
+  </script>
+
+</body>
+</html>
